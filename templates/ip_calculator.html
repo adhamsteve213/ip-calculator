@@ -1,0 +1,65 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>IP Calculator | Network Diagnostics</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'diagnostics/ip_calculator.css' %}">
+</head>
+<body>
+<main class="page">
+    <section class="card hero">
+        <div>
+            <p class="eyebrow">Network Toolkit</p>
+            <h1>IP/Subnet Calculator</h1>
+            <p class="subtitle">Calculate network boundaries, usable host range, masks, and classification for IPv4 or IPv6 in real-time.</p>
+        </div>
+    </section>
+
+    <section class="card">
+        <form id="ipCalcForm" class="grid" novalidate>
+            <div class="field wide">
+                <label for="cidr">CIDR notation</label>
+                <input id="cidr" name="cidr" type="text" placeholder="e.g. 192.168.10.24/27 or 2001:db8::1/64">
+                <small>Use CIDR directly or leave empty and use IP + Prefix.</small>
+            </div>
+
+            <div class="separator"><span>OR</span></div>
+
+            <div class="field">
+                <label for="ip">IP Address</label>
+                <input id="ip" name="ip" type="text" placeholder="e.g. 10.0.5.22">
+            </div>
+            <div class="field">
+                <label for="prefix">Prefix Length</label>
+                <input id="prefix" name="prefix" type="number" min="0" max="128" placeholder="e.g. 24">
+            </div>
+
+            <details class="field wide">
+                <summary>Authentication (optional)</summary>
+                <input id="token" name="token" type="text" placeholder="Paste JWT access token if your API requires auth">
+            </details>
+
+            <div class="actions wide">
+                <button id="submitBtn" type="submit">Calculate</button>
+                <button id="resetBtn" type="reset" class="ghost">Reset</button>
+            </div>
+        </form>
+    </section>
+
+    <section id="feedback" class="feedback hidden"></section>
+
+    <section id="resultCard" class="card hidden">
+        <h2>Calculation Result</h2>
+        <div id="resultGrid" class="result-grid"></div>
+    </section>
+</main>
+
+<script src="{% static 'diagnostics/ip_calculator.js' %}" defer></script>
+</body>
+</html>
+
